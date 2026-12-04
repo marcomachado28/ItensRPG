@@ -1,31 +1,123 @@
-#  API REST de Gerenciamento de Itens de RPG
+# 🎮 RPG Itens – API REST
 
-API REST desenvolvida em Spring Boot para o gerenciamento de inventário e catálogo de Itens de RPG (armas, armaduras, poções, pergaminhos e artefatos mágicos). O sistema permite que mestres de jogo e jogadores cadastrem, consultem, atualizem e organizem equipamentos e suprimentos de campanha, utilizando persistência em memória com H2 Database e validação de dados via Bean Validation.
+## 📌 Sobre o projeto
+
+O **RPG Itens** é uma API REST desenvolvida em Java com Spring Boot, com o objetivo de cadastrar, consultar, atualizar e excluir itens de um jogo de RPG.
+
+Cada item possui informações como nome, raridade, preço e nível mínimo necessário para utilização.
+
+## 🚀 Tecnologias utilizadas
+
+- Java 17
+- Spring Boot
+- Spring Web MVC
+- Spring Data JPA
+- Bean Validation
+- Banco de dados H2
+- Maven
+- Git e GitHub
+
+## ⚙️ Funcionalidades
+
+- Cadastrar novos itens.
+- Listar todos os itens cadastrados.
+- Buscar um item pelo seu ID.
+- Atualizar informações de um item.
+- Excluir um item.
+- Validar os dados informados no cadastro e na atualização.
+
+## 📂 Estrutura do projeto
+
+```text
+rpg-itens/
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── rpg_itens/
+│   │   │       ├── model/
+│   │   │       │   └── Item.java
+│   │   │       ├── repository/
+│   │   │       │   └── ItemRepository.java
+│   │   │       ├── controller/
+│   │   │       │   └── ItemController.java
+│   │   │       └── RpgItensApplication.java
+│   │   └── resources/
+│   │       └── application.properties
+│   └── test/
+├── pom.xml
+├── mvnw
+├── mvnw.cmd
+└── README.md
+```
+
+## 🔗 Endpoints da API
+
+| Método HTTP | Endpoint | Descrição |
+|---|---|---|
+| GET | `/api/itens` | Lista todos os itens |
+| GET | `/api/itens/{id}` | Busca um item pelo ID |
+| POST | `/api/itens` | Cadastra um novo item |
+| PUT | `/api/itens/{id}` | Atualiza um item |
+| DELETE | `/api/itens/{id}` | Exclui um item |
+
+## 📝 Exemplo de cadastro
+
+Para cadastrar um item, envie uma requisição POST para `/api/itens` com o seguinte JSON:
+
+```json
+{
+  "nome": "Espada de Fogo",
+  "raridade": "Lendário",
+  "preco": 1500.0,
+  "nivelMinimo": 10
+}
+```
+
+## ▶️ Como executar o projeto
+
+1. Clone o repositório:
+
+```bash
+git clone URL_DO_SEU_REPOSITORIO
+```
+
+2. Entre na pasta do projeto:
+
+```bash
+cd rpg-itens
+```
+
+3. Execute o projeto pelo Maven Wrapper:
+
+```bash
+.\mvnw.cmd spring-boot:run
+```
+
+4. A API estará disponível em:
+
+```text
+http://localhost:8080
+```
+
+## 🗄️ Banco de dados
+
+O projeto utiliza o banco de dados H2 em memória.
+
+Para acessar o console do banco, utilize:
+
+```text
+http://localhost:8080/h2-console
+```
+
+Configurações:
+- JDBC URL: `jdbc:h2:mem:rpgdb`
+- User Name: `sa`
+- Password: deixe em branco.
+
+## 👨‍💻 Desenvolvimento
+
+Projeto desenvolvido com o objetivo de praticar conceitos de programação Java, desenvolvimento de APIs REST, persistência de dados e operações CRUD.
 
 ---
 
-## Sobre o Contexto do Projeto (Itens de RPG)
-
-Em campanhas de RPG de mesa ou jogos eletrônicos, o controle de inventário, preços em moedas de ouro/prata e disponibilidade em lojas de mercadores é essencial. Esta API modela cada item do jogo como um registro estruturado, permitindo:
-
-* **Gestão de Lojas e Mercadores:** Controle de estoque (`quantidadeEstoque`) e valor comercial (`preco`) de itens disponíveis para venda nas tavernas e ferreiros.
-* **Categorização de Equipamentos:** Organização por classes de itens (`categoria`), como *Armas*, *Armaduras*, *Poções*, *Itens Mágicos* ou *Consumíveis*.
-* **Balanceamento e Consulta Rápida:** Listagem e busca direta por identificador único (`id`) para agilizar sessões de jogo.
-
----
-
-## Tecnologias Utilizadas
-
-* **Java 21**
-* **Spring Boot 3.2.5**
-* **Spring Data JPA**
-* **Spring Boot Starter Validation**
-* **H2 Database (In-Memory)**
-* **Maven**
-
----
-
-## Como Compilar e Rodar a Aplicação (CLI)
-
-Abra o terminal na pasta raiz do projeto (`demo`) e execute os comandos abaixo:
-   .\mvnw.cmd clean compile
+**RPG Itens – Projeto de estudos em Java e Spring Boot.**
