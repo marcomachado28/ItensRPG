@@ -26,39 +26,6 @@ Cada item possui informações como nome, raridade, preço e nível mínimo nece
 - Excluir um item.
 - Validar os dados informados no cadastro e na atualização.
 
-## 📂 Estrutura do projeto
-
-```text
-rpg-itens/
-├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   │   └── rpg_itens/
-│   │   │       ├── model/
-│   │   │       │   └── Item.java
-│   │   │       ├── repository/
-│   │   │       │   └── ItemRepository.java
-│   │   │       ├── controller/
-│   │   │       │   └── ItemController.java
-│   │   │       └── RpgItensApplication.java
-│   │   └── resources/
-│   │       └── application.properties
-│   └── test/
-├── pom.xml
-├── mvnw
-├── mvnw.cmd
-└── README.md
-```
-
-## 🔗 Endpoints da API
-
-| Método HTTP | Endpoint | Descrição |
-|---|---|---|
-| GET | `/api/itens` | Lista todos os itens |
-| GET | `/api/itens/{id}` | Busca um item pelo ID |
-| POST | `/api/itens` | Cadastra um novo item |
-| PUT | `/api/itens/{id}` | Atualiza um item |
-| DELETE | `/api/itens/{id}` | Exclui um item |
 
 ## 📝 Exemplo de cadastro
 
